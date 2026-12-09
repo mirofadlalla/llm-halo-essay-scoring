@@ -1,0 +1,8 @@
+# Direct dependencies used by the current scripts.
+# Versions are not pinned in this initial snapshot; a tested, fully pinned
+# environment will be added with the reproducibility workflow.
+numpy
+pandas
+scipy
+scikit-learn
+groq

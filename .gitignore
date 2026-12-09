@@ -1,0 +1,22 @@
+__pycache__/
+.ipynb_checkpoints/
+*.py[cod]
+.env
+.env.*
+*.zip
+ELLIPSE-Corpus/
+
+# Local API responses and generated results
+cache/*
+!cache/.gitkeep
+results/*
+!results/.gitkeep
+!results/pilot/
+results/pilot/*
+!results/pilot/.gitkeep
+
+# Local corpus extracts and generated pilot artifacts
+data/*.csv
+dev_ids.json
+dev_*.csv
+dev_summary.csv
