@@ -45,6 +45,13 @@ Claude supported several parts of the work:
 
 I reviewed the code, adapted parts of it for my environment, ran the experiments, and reported execution issues. I am responsible for understanding and being able to explain the submitted implementation; the use of AI assistance does not replace that responsibility.
 
+## Added on 2026-12-09 (after the first commit)
+
+Claude drafted `make_rubric.py`, `src/evidence_scorer.py`, `demo.py`, `src/analyze.py`, `src/mock_backend.py`, the tests,
+the `Makefile` and `DEVIATIONS.md`. These were tested offline on synthetic scores and a stub model only; no real model
+output has been analysed with them yet. I still need to read and be able to explain every line of these files, run them
+on the real cache, and check the quote-support judgements by hand.
+
 ## Remaining work
 
 The analysis, evidence-oriented scorer, live demo, technical report, and slides are not complete at this stage. I will update this section as the work progresses and add a final confirmation before submission.

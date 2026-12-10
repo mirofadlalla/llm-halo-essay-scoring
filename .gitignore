@@ -11,6 +11,8 @@ cache/*
 !cache/.gitkeep
 results/*
 !results/.gitkeep
+# tidy score tables (ids + scores only) are committed so the analysis reruns without the cache
+!results/scores_*.csv
 !results/pilot/
 results/pilot/*
 !results/pilot/.gitkeep

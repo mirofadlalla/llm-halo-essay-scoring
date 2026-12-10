@@ -1,8 +1,10 @@
-# Direct dependencies used by the current scripts.
-# Versions are not pinned in this initial snapshot; a tested, fully pinned
-# environment will be added with the reproducibility workflow.
+# Direct dependencies. Versions are NOT pinned yet: before submission run on the machine that produced the
+# results:  pip freeze | grep -iE "^(numpy|pandas|scipy|scikit-learn|groq|matplotlib|tabulate|python-docx)=="
 numpy
 pandas
 scipy
 scikit-learn
 groq
+matplotlib
+tabulate
+python-docx

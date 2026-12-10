@@ -41,21 +41,30 @@ The scripts were developed for local execution and Google Colab. API access requ
 ## Repository structure
 
 ```text
-PREREGISTRATION.md       Research question, hypotheses, design, and analysis plan
+PREREGISTRATION.md       Research question, hypotheses, design, and analysis plan (frozen at tag prereg-v1)
+DEVIATIONS.md            Everything added or operationalised after the tag
 AI_DECLARATION.md        AI tools used and the division of contributions
 make_sample.py           Reconstructs the stratified evaluation sample
-dev_pilot.py              Development-set model comparison
+make_rubric.py           Builds rubric/rubric.json from the official ELLIPSE rubric document
+dev_pilot.py             Development-set model comparison
+demo.py                  Live demo: score a new essay (CLI, stdin, or a small local web page)
+Makefile                 make reproduce | analyze | run | collect | test
+rubric/                  ELL_Rubrics.docx (official, from the ELLIPSE repository) and rubric.json
 src/
-  prompts.py              Prompts and response parsing for implemented conditions
-  run_conditions.py       API runner and cache-based collection for A, B, R, and C
-data/
-  test_sample_ids.json    Frozen essay identifiers and condition subset sizes
+  prompts.py              Frozen prompts and parsing for conditions A, B, C, R
+  run_conditions.py       API runner and cache-based collection for A, B, R, C
+  evidence_scorer.py      Rubric-encoded scorer: score, confidence, verbatim quotes, justification (condition EV, demo)
+  analyze.py              Pre-registered analysis + error analysis -> results/tables, figures, SUMMARY.md
+  mock_backend.py         Offline stand-in model for tests only (no scientific meaning)
+tests/                    Offline unit tests (parsing, quote validation, statistics)
+data/test_sample_ids.json Frozen essay identifiers and condition subset sizes
 cache/                    Local API-response cache (not committed)
-results/                  Generated score tables and analysis outputs (not committed)
+results/                  scores_*.csv are committed; other generated outputs are not
 notebooks/                Exploratory human-reference analysis
 ```
 
-Some planned components are not implemented in the current code. In particular, the evidence-oriented condition, confidence and quote extraction, statistical analysis pipeline, and live demonstration remain future work. The repository should not be read as claiming that these deliverables are complete.
+Status: the scorer, the demo and the analysis pipeline are implemented and unit-tested offline. The analysis has so far
+only been exercised on synthetic scores; the real model results are produced by running the conditions (see below).
 
 ## Setup
 
@@ -90,6 +99,27 @@ python src/run_conditions.py --data-dir path/to/ELLIPSE-Corpus --conditions A
 
 The runner can resume completed calls from the local `cache/` directory. The cache is intentionally excluded from version control. A status or collection run requires the ELLIPSE test CSV to be available locally.
 
+## Running the scorer demo
+
+```bash
+python demo.py --file essay.txt                  # six criteria: score, confidence, verbatim quotes, justification
+python demo.py --serve 8000                      # small web page on http://localhost:8000
+python demo.py --file essay.txt --backend mock   # offline smoke test (fake scores, no API key)
+```
+
+Every quote is searched in the essay; quotes that are not found are marked `[NOT FOUND]`. Heuristic flags warn about
+possible prompt injection, padding or vocabulary inflation; they never change a score.
+
+## Reproducing the results
+
+```bash
+make run DATA=path/to/ELLIPSE-Corpus        # (optional) call the model; resumable, needs GROQ_API_KEY
+make reproduce DATA=path/to/ELLIPSE-Corpus  # unit tests + all tables, figures and results/SUMMARY.md from results/scores_*.csv
+```
+
+Bootstrap: 10,000 paired resamples, seed 2026. The offset-corrected metrics need `results/pilot/offsets.json`
+(per-criterion bias estimated on the development set only); without it they are skipped.
+
 ## Data and licensing
 
 The ELLIPSE corpus is maintained in a separate repository and is not redistributed here. The challenge brief and the corpus repository describe the dataset's licensing differently; check the terms accompanying the source files before reusing or redistributing the corpus. This repository stores only the frozen essay identifiers, not essay text or human scores.
@@ -100,7 +130,7 @@ Crossley, S. A., Tian, Y., Baffour, P., Franklin, A., Kim, Y., Morris, W., Benne
 
 ## Reproducibility and current limitations
 
-The sample-generation script uses a fixed random seed and writes the sample file with LF line endings. Model calls are cached locally so interrupted runs can resume. Exact package versions, complete analysis automation, and a one-command reproduction workflow still need to be finalized.
+The sample-generation script uses a fixed random seed and writes the sample file with LF line endings. Model calls are cached locally so interrupted runs can resume. Exact package versions still need to be pinned (see `requirements.txt`).
 
 The model is accessed through a hosted API, so availability and provider-side model changes are outside this repository's control. Additional limitations and planned checks are recorded in the pre-registration.
 
