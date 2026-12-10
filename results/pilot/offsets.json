@@ -1,0 +1,23 @@
+{
+ "model": "qwen/qwen3.8-27b",
+ "source": "dev_qwen_qwen3.8-27b.csv",
+ "n_dev_essays": 40,
+ "definition": "offset = mean(human - llm) per criterion, dev set only; corrected = clip(llm + offset, 1, 5)",
+ "offsets": {
+  "Cohesion": 1.038,
+  "Syntax": 1.337,
+  "Vocabulary": 1.175,
+  "Phraseology": 1.4,
+  "Grammar": 1.6,
+  "Conventions": 1.55
+ },
+ "se": {
+  "Cohesion": 0.088,
+  "Syntax": 0.072,
+  "Vocabulary": 0.079,
+  "Phraseology": 0.082,
+  "Grammar": 0.078,
+  "Conventions": 0.089
+ },
+ "mean_offset": 1.35
+}

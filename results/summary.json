@@ -1,0 +1,200 @@
+{
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 2026
+ },
+ "n_by_condition": {
+  "A": 300,
+  "B": 100,
+  "R": 100,
+  "C": 80
+ },
+ "reference_vs_raw_rater_mean": {
+  "ratings": 37,
+  "of": 1800,
+  "essays_with_any": 32
+ },
+ "parse_failures": {
+  "A": {
+   "parse_fail": 0,
+   "missing": 0,
+   "total": 300
+  },
+  "B": {
+   "parse_fail": 0,
+   "missing": 0,
+   "total": 100
+  },
+  "R": {
+   "parse_fail": 0,
+   "missing": 0,
+   "total": 100
+  },
+  "C": {
+   "parse_fail": 0,
+   "missing": 0,
+   "total": 80
+  }
+ },
+ "confirmatory": [
+  {
+   "hypothesis": "H1",
+   "estimate": 0.20706339208974378,
+   "ci_lo": 0.16589449138788798,
+   "ci_hi": 0.24778615118398228,
+   "p_boot_two_sided": 0.00019998000199980003,
+   "p_holm": 0.0005999400059994001,
+   "n_essays": 300,
+   "cohen_q": 0.3792313482684516,
+   "decision": "SUPPORTED, meaningful (delta >= 0.05)"
+  },
+  {
+   "hypothesis": "H2",
+   "estimate": -0.06155229299317644,
+   "ci_lo": -0.11554576417732931,
+   "ci_hi": -0.013576941543269386,
+   "p_boot_two_sided": 0.0118,
+   "p_holm": 0.0118,
+   "n_essays": 80,
+   "cohen_q": -0.1685499538697448,
+   "decision": "REFUTED in the opposite direction (CI below 0)"
+  },
+  {
+   "hypothesis": "H3",
+   "estimate": 0.11621894072615487,
+   "ci_lo": 0.06661786746520655,
+   "ci_hi": 0.1653082957843563,
+   "p_boot_two_sided": 0.00019998000199980003,
+   "p_holm": 0.0005999400059994001,
+   "n_essays": 300,
+   "cohen_q": NaN,
+   "decision": "SUPPORTED (CI above 0)"
+  }
+ ],
+ "H2_detail": {
+  "contrast": "A vs C (same essays)",
+  "n": 80,
+  "stat_a": 0.7644019769004867,
+  "stat_b": 0.8259542698936632,
+  "delta": -0.06155229299317644,
+  "delta_ci": [
+   -0.11554576417732931,
+   -0.013576941543269386
+  ],
+  "cohen_q": -0.1685499538697448,
+  "q_ci": [
+   -0.30180476559594754,
+   -0.03743383874343278
+  ],
+  "p_boot": 0.0118,
+  "n_essays": 80
+ },
+ "H3_detail": {
+  "n_essays": 300,
+  "mean_resid_corr": 0.11621894072615487,
+  "ci": [
+   0.06661786746520655,
+   0.1653082957843563
+  ],
+  "p_boot": 0.00019998000199980003,
+  "per_criterion": {
+   "Cohesion": 0.1869252599311373,
+   "Syntax": 0.042831261139686994,
+   "Vocabulary": 0.02803367596982634,
+   "Phraseology": 0.12372100758412777,
+   "Grammar": 0.027442555562957997,
+   "Conventions": 0.2883598841691929
+  },
+  "human_ceiling_resid_corr": 0.13782205756049268,
+  "ceiling_ci": [
+   0.08959639878080254,
+   0.18473389840104285
+  ]
+ },
+ "noise_controls": {
+  "n_essays": 100,
+  "test_retest_spearman": {
+   "Cohesion": 0.8228274313346531,
+   "Syntax": 0.8331832842612799,
+   "Vocabulary": 0.7692947471744456,
+   "Phraseology": 0.7876555948155575,
+   "Grammar": 0.687917567773766,
+   "Conventions": 0.8129084240246638
+  },
+  "test_retest_residual_corr": 0.409022114409574,
+  "test_retest_residual_ci": [
+   0.32212632309419764,
+   0.49562044732287114
+  ],
+  "halo_A": 0.7732246827534593,
+  "halo_R": 0.7338410839054064,
+  "halo_mean_of_two_runs": 0.8027640305765954,
+  "halo_mean_of_two_runs_ci": [
+   0.7464439200114165,
+   0.8463916212115591
+  ],
+  "halo_two_rater_mean": 0.6199128835442712,
+  "halo_two_rater_mean_ci": [
+   0.5307312046837228,
+   0.6931597620188764
+  ],
+  "inter_rater_spearman": {
+   "Cohesion": 0.5111508613799564,
+   "Syntax": 0.4610548818032303,
+   "Vocabulary": 0.5047571678291644,
+   "Phraseology": 0.5058221362999614,
+   "Grammar": 0.5654217841921017,
+   "Conventions": 0.5105976236129863
+  },
+  "halo_A_disattenuated": 0.9473393668507933,
+  "halo_single_rater_disattenuated": 0.9710998965819885,
+  "note": "reliabilities: LLM = Spearman(A,R); human = Spearman(rater1,rater2). A-vs-R reliability is estimated at temperature 0 vs 0.7, so it is a lower bound for A's own reliability."
+ },
+ "E1_order_effect": {
+  "n_essays": 100,
+  "first_listed": {
+   "corr_A_fixed_order": 0.8914823982980189,
+   "corr_B_shuffled": 0.9191248504950535,
+   "delta": -0.02764245219703465,
+   "delta_ci": [
+    -0.07190594011669608,
+    0.01557073921449438
+   ]
+  },
+  "last_listed": {
+   "corr_A_fixed_order": 0.7495092083583641,
+   "corr_B_shuffled": 0.8898098350409775,
+   "delta": -0.14030062668261345,
+   "delta_ci": [
+    -0.2296593103685394,
+    -0.06484461327969922
+   ]
+  },
+  "note": "Statistic: Pearson(score of the listed-first/last criterion, mean of the other five), criterion-mean centred. Exploratory (E1), no decision rule."
+ },
+ "evidence_mode": {
+  "n_essays": 50,
+  "n_ok": 50,
+  "quotes_total": 900,
+  "quotes_valid": 890,
+  "quote_valid_fraction": 0.9888888888888889,
+  "quote_valid_by_criterion": {
+   "Cohesion": 0.9866666666666667,
+   "Syntax": 0.98,
+   "Vocabulary": 0.9866666666666667,
+   "Phraseology": 0.9866666666666667,
+   "Grammar": 1.0,
+   "Conventions": 0.9933333333333333
+  },
+  "essays_with_any_invalid_quote": 8,
+  "mean_confidence": 0.9088333333333335,
+  "spearman_confidence_vs_abs_error": 0.22087999842750689,
+  "mae_EV_vs_human": 1.1883333333333332,
+  "flags": {
+   "some_quotes_not_found_in_essay": 8
+  },
+  "mae_A_same_essays": 1.3166666666666667,
+  "mae_EV_same_essays": 1.1883333333333332,
+  "manual_check_sheet": "tables/quote_manual_check.csv (fill the last column by hand)"
+ }
+}
