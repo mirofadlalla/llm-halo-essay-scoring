@@ -1,57 +1,46 @@
 # Declaration of AI Tools
 
-*Status at the first commit: 2026-12-09. I will update this document as the project progresses and include the final version with the submission.*
+*Final version, submitted with the repository, technical report and slides.*
 
 ## Tools
 
-- **Claude (Anthropic)** — I used the Claude chat interface as a research and coding assistant. Sonnet 5.5 was the model identified at the time of writing, although the model could be changed during a conversation.
-- **Qwen3.8-27B via Groq** — This is the model evaluated in the study. It was not used as a coding assistant.
+- **Claude (Anthropic)**, chat interface (claude.ai), used in more than one conversation (two accounts/sessions) as a research, coding and writing assistant. The model identified in the conversations was Claude Sonnet 5.5; the model can change within a conversation. Claude used web search in some conversations to find and check literature.
+- **Qwen3.8-27B via Groq** (`qwen/qwen3.8-27b`): the model evaluated in the study. It was **not** used as a coding or writing assistant.
 
-## My work
+No other AI assistant (no Copilot, ChatGPT, Gemini, etc.) was used.
 
-I made the main project and execution decisions and carried out the experiments.
+## What I did myself
 
-- I chose the research setup: Groq's free API, local execution and Google Colab, and the repository structure. These choices were based on the available time and the limits of the free API tier.
-- I read the three main research papers (Lai, Wolfe & Vickers, 2015; Bannò, Knill & Gales, 2026; Kucia et al., 2026) and the pre-registration.
+- I chose the research setup and the question (research question 2), the free Groq API, local and Colab execution, and the repository structure, given the time and the limits of the free tier.
+- I read the three main papers (Lai, Wolfe & Vickers, 2015; Bannò, Knill & Gales, 2026; Kucia et al., 2026) and the pre-registration.
 - I reproduced the human-halo and within/cross-rater computations in Colab and checked that they matched the reference calculations.
-- I ran the development pilot, generated and froze the evaluation sample, and made the API calls for the initial experimental condition.
-- I applied the model-selection rule to the development pilot.
-- I adapted the pilot script for Colab, including its paths, model configuration, and notebook arguments, and set up the repository.
-- During execution, I identified two issues: a sample-file SHA-256 mismatch related to Windows line endings, and the runner continuing to wait after daily API-limit errors. I reported these issues, and the code was subsequently updated to address them.
-- I documented the timing of the pre-registration tag in the protocol rather than presenting it as having been committed before the first API run.
+- I ran the development pilot, generated and froze the evaluation sample, and **made all API calls** for conditions A, B, C, R and the evidence mode (EV). Claude never called the Groq API or ran any experiment.
+- I applied the model-selection rule on the development set. The first per-essay dev file was not saved, so the Qwen figure (0.56) and the bias offsets come from a repeat of the dev run (0.563 in the first run); this is disclosed in the report.
+- I adapted scripts to my environment (paths, model configuration, arguments), ran the analysis, the unit tests and the demo on my machine, and reported problems that I found while running things: a sample-file SHA-256 mismatch caused by Windows line endings, and the runner continuing to wait after daily API-limit errors. The code was then changed to fix them.
+- I decided how to disclose the timing of the pre-registration tag (it was created after condition A had been run and B had started) and wrote this into the protocol rather than presenting it as earlier.
+- I reviewed the first-pass AI ratings of the 30 quote-support pairs and changed 7 of them; the final ratings are in `results/tables/quote_manual_check.csv`.
+- I edited the text of the technical report (for example the model-selection paragraph) and I submit it as mine.
 
-## How I used Claude
-
-Claude supported several parts of the work:
+## How Claude helped
 
 **Research planning**
-- It helped compare the five research questions and develop the selected question around criterion-level scoring and the halo effect.
-- It helped draft the experimental design, hypotheses, token budget, and schedule.
-- It explained methodological concepts, including pre-registration, QWK, correlation, bias, and noise.
+- Compared the five research questions and helped shape the selected one (criterion-level scoring and the halo effect).
+- Helped draft the design, hypotheses, token budget and schedule; explained pre-registration, QWK, correlation, bias, noise and the correction for attenuation.
 
 **Literature**
-- It searched for relevant papers and summarised them.
-- It could not access the ELLIPSE corpus paper directly, so the corpus README and rubric files were used as additional sources for the corpus description.
+- Searched for and summarised papers, and checked bibliographic details of the references in the report. It could not read the ELLIPSE corpus paper directly in the first conversation, so the corpus README and rubric files were used for the corpus description.
 
 **Data checks**
-- It calculated corpus split sizes, human-halo statistics, within/cross-rater correlations, inter-rater QWK, and the reliability of criterion-specific residuals in its own environment.
-- I independently reproduced the human-halo and within/cross-rater computations. I have not yet independently reproduced the residual-reliability calculation.
+- Computed corpus split sizes, human-halo statistics, within/cross-rater correlations, inter-rater QWK and residual reliability in its own environment, and later recomputed the halo index independently with pandas on my real score files. I reproduced the human-halo and within/cross-rater numbers myself; I have not independently reproduced the residual-reliability calculation.
 
-**Code and documentation**
-- Claude drafted initial versions of `dev_pilot.py`, `make_sample.py`, `src/prompts.py`, `src/run_conditions.py`, `PREREGISTRATION.md`, and other repository documentation.
-- It tested code offline using a stub model; those tests did not make real API calls.
-- It suggested code changes in response to issues I reported during my own runs.
-- It also proposed the model-selection rule used for the development pilot.
+**Code (drafted by Claude, run by me)**
+- First phase: `dev_pilot.py`, `make_sample.py`, `src/prompts.py`, `src/run_conditions.py`, `PREREGISTRATION.md` and other documentation, tested offline with a stub model (no real API calls). It also proposed the model-selection rule.
+- Second phase: `make_rubric.py` (builds `rubric/rubric.json` from the official ELLIPSE rubric document), `src/evidence_scorer.py`, `src/mock_backend.py`, `demo.py`, `demo_robustness.py`, `make_demo_essays.py`, `src/analyze.py` (including the later fix for the offsets file format), the unit tests in `tests/`, the `Makefile`, and `DEVIATIONS.md`. These were first tested offline on synthetic scores and a stub model, then run by me on the real cache and data.
 
-I reviewed the code, adapted parts of it for my environment, ran the experiments, and reported execution issues. I am responsible for understanding and being able to explain the submitted implementation; the use of AI assistance does not replace that responsibility.
+**Report, slides and checks**
+- Drafted the technical report and the slides, and their build scripts (`report/make_report.py`, `slides/make_slides.py`) and speaker notes, from my real result tables.
+- Made the first-pass ratings of the 30 quote-support pairs (reviewed and changed by me, see above).
 
-## Added on 2026-12-09 (after the first commit)
+## Responsibility
 
-Claude drafted `make_rubric.py`, `src/evidence_scorer.py`, `demo.py`, `src/analyze.py`, `src/mock_backend.py`, the tests,
-the `Makefile` and `DEVIATIONS.md`. These were tested offline on synthetic scores and a stub model only; no real model
-output has been analysed with them yet. I still need to read and be able to explain every line of these files, run them
-on the real cache, and check the quote-support judgements by hand.
-
-## Remaining work
-
-The analysis, evidence-oriented scorer, live demo, technical report, and slides are not complete at this stage. I will update this section as the work progresses and add a final confirmation before submission.
+I take responsibility for the submitted code, numbers, report and slides, and I can explain them. Using AI assistance does not replace that responsibility. Results come from my own runs of the code on the ELLIPSE data; where Claude computed something in its own environment, it was a cross-check, not a source of the reported results.
