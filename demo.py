@@ -8,7 +8,7 @@ demo.py -- Score a NEW essay on the six ELLIPSE criteria (score, confidence, ver
     python demo.py --serve 8000                     # tiny web page at http://localhost:8000 (paste text, click Score)
     python demo.py --file essay.txt --backend mock  # offline smoke test, NO scientific meaning
 
-Backend groq (default) uses the study model qwen/qwen3.8-27b; GROQ_API_KEY from the environment or Colab Secrets.
+Backend `groq` (default) uses the study model qwen/qwen3.8-27b; GROQ_API_KEY from the environment or Colab Secrets.
 Results are cached, so re-scoring the same text costs nothing. Colab:  main(["--serve", "8000"]) or main(["--file", "essay.txt"]).
 """
 import argparse

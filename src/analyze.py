@@ -4,8 +4,7 @@ analyze.py -- Pre-registered analysis (PREREGISTRATION.md sections 4-6) + error 
 
 Reads   results/scores_{A,B,R,C}.csv      (written by run_conditions.py --collect; commit these)
         results/evidence_EV.jsonl         (optional; written by evidence_scorer.py --collect)
-        results/pilot/offsets.json        (optional; written by make_offsets.py, or a flat
-                                           {criterion: LLM-minus-human bias}; estimated on the DEV set only)
+        results/pilot/offsets.json        (optional; per-criterion LLM-minus-human bias estimated on the DEV set only)
         ELLIPSE corpus files in --data-dir (test csv, raw per-rater csv, train csv)
 Writes  results/tables/*.csv, results/figures/*.png, results/summary.json, results/SUMMARY.md
 
@@ -69,25 +68,25 @@ def load_human(root, data_dir):
     return h, sample, raw
 
 
+def load_offsets(path):
+    """results/pilot/offsets.json written from the DEV set: {"offsets": {criterion: mean(human - llm)}, ...}.
+    Convention: corrected = clip(llm + offset, 1, 5). A flat {criterion: value} file is read the same way."""
+    if not os.path.exists(path):
+        return None
+    d = json.load(open(path))
+    d = d.get("offsets", d)
+    missing = [c for c in CRIT if c not in d]
+    if missing:
+        raise SystemExit(f"{path}: no offset for {missing}")
+    return {c: float(d[c]) for c in CRIT}
+
+
 def load_scores(root, cond):
     p = os.path.join(root, "results", f"scores_{cond}.csv")
     if not os.path.exists(p):
         return None
     df = pd.read_csv(p, dtype={"text_id_kaggle": str})
     return df[df["status"] == "ok"].set_index("text_id_kaggle")
-
-
-def load_offsets(path):
-    """results/pilot/offsets.json -> {criterion: LLM-minus-human bias}.
-    Accepts the make_offsets.py file (key 'offsets' = mean(human - llm), so bias = -offset)
-    or a flat {criterion: bias} dict."""
-    if not os.path.exists(path):
-        return None
-    with open(path) as f:
-        d = json.load(f)
-    if "offsets" in d:
-        return {c: -float(d["offsets"][c]) for c in CRIT}
-    return {c: float(d[c]) for c in CRIT}
 
 
 # ------------------------------------------------------------------ vectorised bootstrap statistics
@@ -296,8 +295,8 @@ def per_criterion_table(S, H, B, offsets, train):
         P = df.loc[ids, CRIT].values
         add(cond, "llm_raw", P, ids)
         if offsets:
-            off = np.array([offsets[c] for c in CRIT])
-            Pd = np.clip(np.round((P - off) * 2) / 2, 1, 5)
+            off = np.array([offsets[c] for c in CRIT])                 # offset = mean(human - llm) on DEV
+            Pd = np.clip(np.round((P + off) * 2) / 2, 1, 5)            # rounded to the 0.5 grid of the scale
             add(cond + " (offset-corrected)", "llm_debiased", Pd, ids)
     if "A" in S:                                                     # baselines on the A essays
         ids = S["A"].index
